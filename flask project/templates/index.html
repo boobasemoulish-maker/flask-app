@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Flask App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Flask Web App 🌐</h1>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Build Web Apps with Flask 🚀</h2>
+    <p>Simple, powerful, and flexible Python framework.</p>
+    <button type="button" onclick="showMessage()">Click Me</button>
+    <p id="message"></p>
+</section>
+
+<section id="about">
+    <h2>About</h2>
+    <p>This is a sample Flask application.</p>
+    <ul>
+        <li>Lightweight</li>
+        <li>Easy to Learn</li>
+        <li>Flexible</li>
+    </ul>
+</section>
+
+<section id="services">
+    <h2>Services</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>Web Development</h3>
+            <p>Build responsive websites.</p>
+        </div>
+        <div class="card">
+            <h3>API Development</h3>
+            <p>Create REST APIs using Flask.</p>
+        </div>
+        <div class="card">
+            <h3>Data Projects</h3>
+            <p>Integrate Python with web apps.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Technologies</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Technology</th>
+                <th>Usage</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Flask</td>
+                <td>Backend</td>
+            </tr>
+            <tr>
+                <td>HTML</td>
+                <td>Structure</td>
+            </tr>
+            <tr>
+                <td>CSS</td>
+                <td>Styling</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <form method="POST" action="/contact">
+        <label for="name">Name:</label>
+        <input id="name" type="text" name="name" placeholder="Enter your name" required>
+
+        <label for="message">Message:</label>
+        <textarea id="messageBox" name="message" placeholder="Enter your message" required></textarea>
+
+        <button type="submit">Send</button>
+    </form>
+
+    {% if response %}
+        <p class="response">{{ response }}</p>
+    {% endif %}
+</section>
+
+<footer>
+    <p>&copy; 2026 Flask App</p>
+</footer>
+
+<script>
+function showMessage() {
+    document.getElementById("message").innerText = "Flask is awesome! 🔥";
+}
+</script>
+
+</body>
+</html>
